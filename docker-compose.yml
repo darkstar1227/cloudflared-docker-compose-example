@@ -1,0 +1,9 @@
+services:
+  cloudflared:
+    container_name: cloudflared
+    image: cloudflare/cloudflared:latest
+    restart: always
+    env_file: .env
+    command: tunnel --no-autoupdate run --token $CLOUDFLARED_TOKEN
+    #network_mode: host
+    privileged: true
